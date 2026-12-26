@@ -1,0 +1,81 @@
+#usda 1.0
+(
+    defaultPrim = "Object"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Object" (
+    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysxRigidBodyAPI", "PhysicsMassAPI"]
+)
+{
+    point3f physics:centerOfMass = (0, 0, 0)
+    float3 physics:diagonalInertia = (2.789429774e-05, 4.199720002e-05, 4.199720002e-05)
+    bool physics:kinematicEnabled = 0
+    float physics:mass = 0.06
+    quatf physics:principalAxes = (1.570092459e-16, 0.7071067812, 1.570092459e-16, 0.7071067812)
+    bool physics:rigidBodyEnabled = 1
+    custom bool physxRigidBody:enableGyroscopicForces = 1
+    custom int physxRigidBody:solverPositionIterationCount = 8
+    custom int physxRigidBody:solverVelocityIterationCount = 2
+
+    def "Visual"
+    {
+        def Mesh "Part_0" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 1
+            float3[] extent = [(-0.032099998, -0.032099998, -0.037450001), (0.032099998, 0.032099998, 0.037450001)]
+            int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+            int[] faceVertexIndices = [0, 1, 2, 3, 4, 5, 2, 1, 5, 2, 5, 4, 0, 6, 1, 3, 5, 7, 1, 6, 7, 1, 7, 5, 0, 8, 6, 3, 7, 9, 6, 8, 9, 6, 9, 7, 0, 10, 8, 3, 9, 11, 8, 10, 11, 8, 11, 9, 0, 12, 10, 3, 11, 13, 10, 12, 13, 10, 13, 11, 0, 14, 12, 3, 13, 15, 12, 14, 15, 12, 15, 13, 0, 16, 14, 3, 15, 17, 14, 16, 17, 14, 17, 15, 0, 2, 16, 3, 17, 4, 16, 2, 4, 16, 4, 17]
+            rel material:binding = </Object/Materials/Body>
+            point3f[] points = [(0, -6.4671389e-19, -0.037450001), (0.022698128, 0.022698128, -0.037450001), (0.032099998, -6.4671389e-19, -0.037450001), (0, -6.4671389e-19, 0.037450001), (0.032099998, -6.4671389e-19, 0.037450001), (0.022698128, 0.022698128, 0.037450001), (1.9655582e-18, 0.032099998, -0.037450001), (1.9655582e-18, 0.032099998, 0.037450001), (-0.022698128, 0.022698128, -0.037450001), (-0.022698128, 0.022698128, 0.037450001), (-0.032099998, 3.2844024e-18, -0.037450001), (-0.032099998, 3.2844024e-18, 0.037450001), (-0.022698128, -0.022698128, -0.037450001), (-0.022698128, -0.022698128, 0.037450001), (-5.8966745e-18, -0.032099998, -0.037450001), (-5.8966745e-18, -0.032099998, 0.037450001), (0.022698128, -0.022698128, -0.037450001), (0.022698128, -0.022698128, 0.037450001)]
+            uniform token subdivisionScheme = "none"
+        }
+    }
+
+    def "Materials"
+    {
+        def Material "Body"
+        {
+            token outputs:surface.connect = </Object/Materials/Body/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.25, 0.72, 0.45)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.65
+                token outputs:surface
+            }
+        }
+
+        def Material "Contact" (
+            prepend apiSchemas = ["PhysicsMaterialAPI"]
+        )
+        {
+            float physics:dynamicFriction = 1
+            float physics:restitution = 0
+            float physics:staticFriction = 1
+        }
+    }
+
+    def Mesh "Collision" (
+        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "PhysxCollisionAPI", "MaterialBindingAPI"]
+    )
+    {
+        uniform bool doubleSided = 1
+        float3[] extent = [(-0.032099998, -0.032099998, -0.037450001), (0.032099998, 0.032099998, 0.037450001)]
+        int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+        int[] faceVertexIndices = [15, 14, 1, 1, 2, 15, 0, 3, 2, 0, 2, 1, 13, 10, 12, 11, 10, 13, 12, 14, 13, 14, 15, 13, 6, 0, 1, 1, 14, 6, 6, 10, 8, 6, 14, 12, 12, 10, 6, 4, 0, 6, 8, 10, 9, 9, 10, 11, 9, 6, 8, 7, 6, 9, 5, 15, 2, 2, 3, 5, 11, 13, 5, 5, 9, 11, 5, 13, 15, 7, 9, 5, 3, 0, 5, 5, 0, 4, 4, 6, 5, 5, 6, 7]
+        rel material:binding:physics = </Object/Materials/Contact>
+        uniform token physics:approximation = "convexHull"
+        bool physics:collisionEnabled = 1
+        custom float physxCollision:contactOffset = 0.0005
+        custom float physxCollision:restOffset = 0
+        point3f[] points = [(0.022698128, 0.022698128, -0.037450001), (0.032099998, -6.4671389e-19, -0.037450001), (0.032099998, -6.4671389e-19, 0.037450001), (0.022698128, 0.022698128, 0.037450001), (1.9655582e-18, 0.032099998, -0.037450001), (1.9655582e-18, 0.032099998, 0.037450001), (-0.022698128, 0.022698128, -0.037450001), (-0.022698128, 0.022698128, 0.037450001), (-0.032099998, 3.2844024e-18, -0.037450001), (-0.032099998, 3.2844024e-18, 0.037450001), (-0.022698128, -0.022698128, -0.037450001), (-0.022698128, -0.022698128, 0.037450001), (-5.8966745e-18, -0.032099998, -0.037450001), (-5.8966745e-18, -0.032099998, 0.037450001), (0.022698128, -0.022698128, -0.037450001), (0.022698128, -0.022698128, 0.037450001)]
+        uniform token purpose = "guide"
+        uniform token subdivisionScheme = "none"
+    }
+}

@@ -1,0 +1,27 @@
+{
+  "train_ids": [
+    "rounded_die",
+    "ball",
+    "baseball",
+    "lemon",
+    "apple",
+    "peach",
+    "cylinder",
+    "soup_can",
+    "octagonal_prism",
+    "flowerpot"
+  ],
+  "objects": {
+    "apple": {"usd_rel": "assets/objects/apple/object_newton.usda", "init_pos": [0.02, -0.01, 0.5671]},
+    "ball": {"usd_rel": "assets/objects/ball/object_newton.usda", "init_pos": [0.02, -0.01, 0.5617]},
+    "baseball": {"usd_rel": "assets/objects/baseball/object_newton.usda", "init_pos": [0.02, -0.01, 0.568]},
+    "cylinder": {"usd_rel": "assets/objects/cylinder/object_newton.usda", "init_pos": [0.02, -0.01, 0.567]},
+    "flowerpot": {"usd_rel": "assets/objects/flowerpot/object_newton.usda", "init_pos": [0.02, -0.01, 0.5696]},
+    "lemon": {"usd_rel": "assets/objects/lemon/object_newton.usda", "init_pos": [0.02, -0.01, 0.561]},
+    "octagonal_prism": {"usd_rel": "assets/objects/octagonal_prism/object_newton.usda", "init_pos": [0.02, -0.01, 0.5695]},
+    "peach": {"usd_rel": "assets/objects/peach/object_newton.usda", "init_pos": [0.02, -0.01, 0.5615]},
+    "rounded_die": {"usd_rel": "assets/objects/rounded_die/object_newton.usda", "init_pos": [0.02, -0.01, 0.565]},
+    "soup_can": {"usd_rel": "assets/objects/soup_can/object_newton.usda", "init_pos": [0.02, -0.01, 0.573]},
+    "sphere65": {"usd_rel": "assets/objects/sphere65/object_newton.usda", "init_pos": [0.02, 0.0, 0.565], "shape": "sphere"}
+  }
+}

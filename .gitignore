@@ -1,0 +1,25 @@
+# Python & Packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+
+# Virtual Environments & Runtime Caches
+.venv/
+.venv-newton/
+.cache/
+
+# Training Outputs & Logs
+runs/
+logs/
+outputs/
+*.pt
+*.pth
+*.jsonl
+
+# Editor & OS
+.vscode/
+.idea/
+.DS_Store

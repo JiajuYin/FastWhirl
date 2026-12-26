@@ -1,0 +1,24 @@
+[package]
+
+version = "1.0.0"
+
+category = "isaaclab"
+readme = "README.md"
+
+title = "FastWhirl"
+author = "FastWhirl Authors"
+maintainer = "Jiaju Yin"
+description = "FastWhirl: Learning In-Hand Manipulation with Differentiable Contact-Aware Twin World Models"
+repository = "https://github.com/JiajuYin/FastWhirl.git"
+keywords = ["fastwhirl", "dexterous manipulation", "in-hand manipulation", "world models", "newton", "isaaclab"]
+
+[dependencies]
+"isaaclab" = {}
+"isaaclab_assets" = {}
+"isaaclab_physx" = {}
+"isaaclab_tasks" = {}
+
+[[python.module]]
+name = "fastwhirl"
+
+[isaaclab_settings]

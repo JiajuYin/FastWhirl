@@ -1,0 +1,1428 @@
+class_type: isaaclab.envs.manager_based_rl_env:ManagerBasedRLEnv
+sim:
+  device: cuda:0
+  dt: 0.008333333333333333
+  gravity: !!python/tuple
+  - 0.0
+  - 0.0
+  - -9.81
+  physics_prim_path: /physicsScene
+  physics_material:
+    func: isaaclab.sim.spawners.materials.physics_materials:spawn_rigid_body_material
+    static_friction: 1.0
+    dynamic_friction: 1.0
+    restitution: 0.0
+    density: null
+    _usd_applied_schema: null
+    _usd_field_exceptions: {}
+    _usd_namespace: physics
+  use_fabric: true
+  render_interval: 6
+  enable_scene_query_support: false
+  use_newton_actuators: true
+  physics:
+    class_type: isaaclab_newton.physics.mjwarp_manager:NewtonMJWarpManager
+    launcher_type: null
+    deterministic: false
+    num_substeps: 2
+    collision_decimation: 0
+    debug_mode: true
+    use_cuda_graph: false
+    deterministic_mode: not_guaranteed
+    solver_cfg:
+      class_type: isaaclab_newton.physics.mjwarp_manager:NewtonMJWarpManager
+      solver_type: mujoco_warp
+      njmax: 512
+      nconmax: 1280
+      iterations: 100
+      ls_iterations: 100
+      solver: newton
+      integrator: implicitfast
+      use_mujoco_cpu: false
+      disable_contacts: false
+      disable_sensors: false
+      default_actuator_gear: null
+      actuator_gears: null
+      update_data_interval: 1
+      save_to_mjcf: null
+      impratio: 1.0
+      cone: elliptic
+      ccd_iterations: 35
+      enable_multiccd: false
+      ls_parallel: false
+      use_mujoco_contacts: true
+      tolerance: 1.0e-06
+    soft_contact_cfg: null
+    collision_cfg: null
+    default_shape_cfg:
+      margin: 0.0
+      gap: 0.01
+      ke: 2500.0
+      kd: 100.0
+      mu: 1.0
+    load_visual_shapes: null
+    bvh_constructor_geometry: cubql
+    bvh_constructor_scene: sah
+    bvh_constructor_gaussian: cubql
+  create_stage_in_memory: false
+  logging_level: WARNING
+  save_logs_to_file: true
+  log_dir: null
+  visualizer_cfgs: []
+  default_visualizer_cfg:
+    class_type: isaaclab_visualizers.kit.kit_visualizer:KitVisualizer
+    cloning_contexts: !!python/tuple []
+    eye: !!python/tuple
+    - -0.35
+    - -0.35
+    - 0.85
+    lookat: !!python/tuple
+    - 0.02
+    - 0.0
+    - 0.565
+    focal_length: 12.0
+    background_color: !!python/tuple
+    - 0.3
+    - 0.55
+    - 0.82
+    streaming_view: false
+    streaming_sensor_prim_path: null
+    streaming_cam_target_prim_path: null
+    streaming_cam_eye: !!python/tuple
+    - 4.0
+    - -4.0
+    - 3.0
+    streaming_cam_renderer_cfg:
+      class_type: isaaclab_physx.renderers.isaac_rtx_renderer:IsaacRtxRenderer
+      renderer_type: isaac_rtx
+      launcher_type: null
+      cloning_contexts: !!python/tuple []
+      global_settings:
+        enable_translucency: null
+        enable_reflections: null
+        enable_global_illumination: null
+        antialiasing_mode: null
+        enable_dlssg: null
+        enable_dl_denoiser: null
+        dlss_mode: null
+        enable_direct_lighting: null
+        samples_per_pixel: null
+        enable_shadows: null
+        enable_ambient_occlusion: null
+        dome_light_upper_lower_strategy: null
+        max_bounces: null
+        split_glass: null
+        split_clearcoat: null
+        split_rough_reflection: null
+        ambient_light_intensity: null
+        ambient_occlusion_denoiser_mode: null
+        subpixel_mode: null
+        enable_cached_raytracing: null
+        max_samples_per_launch: null
+        view_tile_limit: null
+        show_all_partitions_by_default: null
+        carb_settings: null
+      enable_scene_partitioning: true
+      semantic_filter: '*:*'
+      colorize_semantic_segmentation: true
+      colorize_instance_id_segmentation: true
+      colorize_instance_segmentation: true
+      semantic_segmentation_mapping: {}
+      depth_clipping_behavior: none
+    streaming_envs: 32
+    streaming_gt_types: !!python/tuple
+    - rgb
+    streaming_depth_min: 0.1
+    streaming_depth_max: 10.0
+    max_visible_envs: null
+    visible_env_indices: null
+    randomly_sample_visible_envs: true
+    enable_markers: true
+    enable_live_plots: true
+    live_plots_update_interval: 5
+    visualizer_type: kit
+    tiled_cam_view: null
+    tiled_cam_num: null
+    tiled_cam_env_indices: null
+    tiled_cam_prim_path: null
+    tiled_cam_eye: null
+    tiled_cam_target_prim_path: null
+    viewport_name: null
+    create_viewport: false
+    headless: false
+    dock_position: SAME
+    window_width: 1280
+    window_height: 720
+    origin_type: env
+    origin_env_index: 0
+    origin_track_path: null
+ui_window_class_type: isaaclab.envs.ui.manager_based_rl_env_window:ManagerBasedRLEnvWindow
+seed: 42
+decimation: 6
+scene:
+  class_type: isaaclab.scene.interactive_scene:InteractiveScene
+  num_envs: 1536
+  env_spacing: 2.0
+  lazy_sensor_update: true
+  replicate_physics: true
+  filter_collisions: true
+  clone_in_fabric: false
+  clone_cfg:
+    clone_strategy: isaaclab.cloner.cloner_strategies:sequential
+    clone_combinations: []
+    clone_template: /World/envs/env_{}
+    replicate_physics: true
+  robot:
+    class_type: isaaclab.assets.articulation.articulation:Articulation
+    cloning_contexts: null
+    prim_path: /World/envs/env_[^/]+/Robot
+    spawn:
+      func: isaaclab.sim.spawners.from_files.from_files:spawn_from_usd
+      visible: true
+      semantic_tags: null
+      copy_from_source: true
+      spawn_path: /World/envs/env_0/Robot
+      mass_props: null
+      deformable_props: null
+      volume_deformable_props: null
+      surface_deformable_props: null
+      mass_props_create_if_missing: false
+      rigid_props:
+      - func: isaaclab.sim.schemas:apply_namespaced
+        rigid_body_enabled: null
+        kinematic_enabled: null
+        _usd_applied_schema: null
+        _usd_namespace: physics
+      - func: isaaclab.sim.schemas:apply_namespaced
+        linear_damping: null
+        angular_damping: 0.01
+        max_linear_velocity: null
+        max_angular_velocity: null
+        max_depenetration_velocity: 1.0
+        max_contact_impulse: null
+        enable_gyroscopic_forces: false
+        retain_accelerations: false
+        solver_position_iteration_count: null
+        solver_velocity_iteration_count: null
+        sleep_threshold: null
+        stabilization_threshold: null
+        disable_gravity: false
+        _usd_applied_schema: PhysxRigidBodyAPI
+        _usd_namespace: physxRigidBody
+      collision_props: null
+      activate_contact_sensors: true
+      scale: null
+      articulation_props:
+      - func: isaaclab.sim.schemas:apply_namespaced
+        articulation_enabled: null
+        enabled_self_collisions: true
+        solver_position_iteration_count: 16
+        solver_velocity_iteration_count: 4
+        sleep_threshold: null
+        stabilization_threshold: null
+        _usd_applied_schema: PhysxArticulationAPI
+        _usd_namespace: physxArticulation
+      - func: isaaclab.sim.schemas:apply_namespaced
+        self_collision_enabled: true
+        _usd_applied_schema: NewtonArticulationRootAPI
+        _usd_namespace: newton
+      articulation_props_create_if_missing: false
+      fix_root_link: null
+      fixed_tendons_props: null
+      spatial_tendons_props: null
+      joint_drive_props: null
+      joint_drive_props_create_if_missing: false
+      ensure_drives_exist: false
+      visual_material_path: material
+      visual_material: null
+      visual_material_bindings: {}
+      physics_material_path: material
+      physics_material: null
+      usd_path: /FASTWHIRL_ROOT/assets/hand/revo3/usd/revo3_right_compact_v4.usda
+      variants: null
+      make_uninstanceable: false
+    init_state:
+      pos: !!python/tuple
+      - 0.12
+      - 0.0
+      - 0.51
+      rot: !!python/tuple
+      - 0.0
+      - -0.7071067811865476
+      - 0.0
+      - 0.7071067811865476
+      lin_vel: !!python/tuple
+      - 0.0
+      - 0.0
+      - 0.0
+      ang_vel: !!python/tuple
+      - 0.0
+      - 0.0
+      - 0.0
+      joint_pos:
+        right_thumb_CMP_joint: 1.0
+        right_thumb_CMR_joint: 0.65
+        right_thumb_MCP_joint: 0.325
+        right_thumb_PIP_joint: 0.325
+        right_thumb_DIP_joint: 0.2375
+        right_index_MPR_joint: 0.0
+        right_index_MCP_joint: 0.55
+        right_index_PIP_joint: 0.85
+        right_index_DIP_joint: 0.475
+        right_middle_MPR_joint: 0.0
+        right_middle_MCP_joint: 0.55
+        right_middle_PIP_joint: 0.85
+        right_middle_DIP_joint: 0.475
+        right_ring_MPR_joint: 0.0
+        right_ring_MCP_joint: 0.55
+        right_ring_PIP_joint: 0.85
+        right_ring_DIP_joint: 0.475
+        right_little_MPR_joint: 0.0
+        right_little_MCP_joint: 0.55
+        right_little_PIP_joint: 0.85
+        right_little_DIP_joint: 0.475
+      joint_vel:
+        .*: 0.0
+    collision_group: 0
+    debug_vis: false
+    disable_shape_checks: null
+    articulation_root_prim_path: null
+    soft_joint_pos_limit_factor: 1.0
+    joint_ordering: null
+    body_ordering: null
+    actuators:
+      fingers:
+        class_type: isaaclab.actuators.actuator_pd:ImplicitActuator
+        joint_names_expr:
+        - right_thumb_CMP_joint
+        - right_thumb_CMR_joint
+        - right_thumb_MCP_joint
+        - right_thumb_PIP_joint
+        - right_thumb_DIP_joint
+        - right_index_MPR_joint
+        - right_index_MCP_joint
+        - right_index_PIP_joint
+        - right_index_DIP_joint
+        - right_middle_MPR_joint
+        - right_middle_MCP_joint
+        - right_middle_PIP_joint
+        - right_middle_DIP_joint
+        - right_ring_MPR_joint
+        - right_ring_MCP_joint
+        - right_ring_PIP_joint
+        - right_ring_DIP_joint
+        - right_little_MPR_joint
+        - right_little_MCP_joint
+        - right_little_PIP_joint
+        - right_little_DIP_joint
+        actuator_effort_limit: null
+        actuator_velocity_limit: null
+        joint_effort_limit:
+          right_thumb_CMP_joint: 1.206827
+          right_thumb_CMR_joint: 1.206827
+          right_thumb_MCP_joint: 1.276907
+          right_thumb_PIP_joint: 1.257981
+          right_thumb_DIP_joint: 1.02259
+          right_index_MPR_joint: 1.102959
+          right_index_MCP_joint: 1.486638
+          right_index_PIP_joint: 1.431037
+          right_index_DIP_joint: 1.163919
+          right_middle_MPR_joint: 1.080617
+          right_middle_MCP_joint: 1.229905
+          right_middle_PIP_joint: 1.175396
+          right_middle_DIP_joint: 1.080273
+          right_ring_MPR_joint: 1.205556
+          right_ring_MCP_joint: 1.472752
+          right_ring_PIP_joint: 1.074328
+          right_ring_DIP_joint: 1.474718
+          right_little_MPR_joint: 1.182137
+          right_little_MCP_joint: 1.631228
+          right_little_PIP_joint: 1.473418
+          right_little_DIP_joint: 1.602262
+        joint_velocity_limit: 10.0
+        effort_limit_sim: null
+        velocity_limit_sim: null
+        stiffness:
+          right_thumb_CMP_joint: 5.378006
+          right_thumb_CMR_joint: 5.378006
+          right_thumb_MCP_joint: 5.980616
+          right_thumb_PIP_joint: 4.848098
+          right_thumb_DIP_joint: 4.92812
+          right_index_MPR_joint: 5.878686
+          right_index_MCP_joint: 6.754974
+          right_index_PIP_joint: 4.954806
+          right_index_DIP_joint: 4.985899
+          right_middle_MPR_joint: 5.978842
+          right_middle_MCP_joint: 5.331415
+          right_middle_PIP_joint: 4.824186
+          right_middle_DIP_joint: 4.432537
+          right_ring_MPR_joint: 5.034096
+          right_ring_MCP_joint: 6.004272
+          right_ring_PIP_joint: 4.906031
+          right_ring_DIP_joint: 4.868246
+          right_little_MPR_joint: 3.908516
+          right_little_MCP_joint: 6.012741
+          right_little_PIP_joint: 5.026461
+          right_little_DIP_joint: 5.832194
+        damping:
+          right_thumb_CMP_joint: 0.5352
+          right_thumb_CMR_joint: 0.5352
+          right_thumb_MCP_joint: 0.242528
+          right_thumb_PIP_joint: 0.372182
+          right_thumb_DIP_joint: 0.345147
+          right_index_MPR_joint: 0.237946
+          right_index_MCP_joint: 0.477757
+          right_index_PIP_joint: 0.380495
+          right_index_DIP_joint: 0.443905
+          right_middle_MPR_joint: 0.298597
+          right_middle_MCP_joint: 0.433283
+          right_middle_PIP_joint: 0.322745
+          right_middle_DIP_joint: 0.290354
+          right_ring_MPR_joint: 0.372319
+          right_ring_MCP_joint: 0.419146
+          right_ring_PIP_joint: 0.322731
+          right_ring_DIP_joint: 0.485466
+          right_little_MPR_joint: 0.459153
+          right_little_MCP_joint: 0.357298
+          right_little_PIP_joint: 0.321604
+          right_little_DIP_joint: 0.332133
+        armature:
+          right_thumb_CMP_joint: 0.0032396
+          right_thumb_CMR_joint: 0.0032396
+          right_thumb_MCP_joint: 0.0018455
+          right_thumb_PIP_joint: 0.0022555
+          right_thumb_DIP_joint: 0.0019926
+          right_index_MPR_joint: 0.0010234
+          right_index_MCP_joint: 0.0021945
+          right_index_PIP_joint: 0.0027588
+          right_index_DIP_joint: 0.0022393
+          right_middle_MPR_joint: 0.002717
+          right_middle_MCP_joint: 0.0026325
+          right_middle_PIP_joint: 0.0019634
+          right_middle_DIP_joint: 0.0019128
+          right_ring_MPR_joint: 0.0042633
+          right_ring_MCP_joint: 0.0021483
+          right_ring_PIP_joint: 0.0020598
+          right_ring_DIP_joint: 0.002715
+          right_little_MPR_joint: 0.0016295
+          right_little_MCP_joint: 0.0018219
+          right_little_PIP_joint: 0.0020665
+          right_little_DIP_joint: 0.0018376
+        friction:
+          right_thumb_CMP_joint: 0.01643
+          right_thumb_CMR_joint: 0.029026
+          right_thumb_MCP_joint: 0.030808
+          right_thumb_PIP_joint: 0.030337
+          right_thumb_DIP_joint: 0.012261
+          right_index_MPR_joint: 0.027294
+          right_index_MCP_joint: 0.026217
+          right_index_PIP_joint: 0.012472
+          right_index_DIP_joint: 0.012528
+          right_middle_MPR_joint: 0.026928
+          right_middle_MCP_joint: 0.018195
+          right_middle_PIP_joint: 0.004607
+          right_middle_DIP_joint: 0.011098
+          right_ring_MPR_joint: 0.02182
+          right_ring_MCP_joint: 0.020877
+          right_ring_PIP_joint: 0.014444
+          right_ring_DIP_joint: 0.020585
+          right_little_MPR_joint: 0.023052
+          right_little_MCP_joint: 0.023331
+          right_little_PIP_joint: 0.025733
+          right_little_DIP_joint: 0.020313
+        dynamic_friction: null
+        viscous_friction:
+          right_thumb_CMP_joint: 0.005984
+          right_thumb_CMR_joint: 0.005984
+          right_thumb_MCP_joint: 0.005044
+          right_thumb_PIP_joint: 0.002411
+          right_thumb_DIP_joint: 0.003589
+          right_index_MPR_joint: 0.002393
+          right_index_MCP_joint: 0.008939
+          right_index_PIP_joint: 0.010866
+          right_index_DIP_joint: 0.005451
+          right_middle_MPR_joint: 0.005731
+          right_middle_MCP_joint: 0.007257
+          right_middle_PIP_joint: 0.004356
+          right_middle_DIP_joint: 0.003397
+          right_ring_MPR_joint: 0.003548
+          right_ring_MCP_joint: 0.003225
+          right_ring_PIP_joint: 0.006366
+          right_ring_DIP_joint: 0.005032
+          right_little_MPR_joint: 0.00776
+          right_little_MCP_joint: 0.006577
+          right_little_PIP_joint: 0.007926
+          right_little_DIP_joint: 0.006805
+        effort_limit: null
+        velocity_limit: null
+    actuator_value_resolution_debug_print: false
+  object:
+    class_type: isaaclab.assets.rigid_object.rigid_object:RigidObject
+    cloning_contexts: null
+    prim_path: /World/envs/env_[^/]+/object
+    spawn:
+      func: isaaclab.sim.spawners.from_files.from_files:spawn_from_usd
+      visible: true
+      semantic_tags: null
+      copy_from_source: true
+      spawn_path: /World/envs/env_0/object
+      mass_props: null
+      deformable_props: null
+      volume_deformable_props: null
+      surface_deformable_props: null
+      mass_props_create_if_missing: false
+      rigid_props:
+      - func: isaaclab.sim.schemas:apply_namespaced
+        rigid_body_enabled: null
+        kinematic_enabled: false
+        _usd_applied_schema: null
+        _usd_namespace: physics
+      - func: isaaclab.sim.schemas:apply_namespaced
+        linear_damping: null
+        angular_damping: null
+        max_linear_velocity: null
+        max_angular_velocity: null
+        max_depenetration_velocity: 1000.0
+        max_contact_impulse: null
+        enable_gyroscopic_forces: true
+        retain_accelerations: null
+        solver_position_iteration_count: 8
+        solver_velocity_iteration_count: 0
+        sleep_threshold: 0.005
+        stabilization_threshold: 0.0025
+        disable_gravity: false
+        _usd_applied_schema: PhysxRigidBodyAPI
+        _usd_namespace: physxRigidBody
+      collision_props: null
+      activate_contact_sensors: true
+      scale: null
+      articulation_props: null
+      articulation_props_create_if_missing: false
+      fix_root_link: null
+      fixed_tendons_props: null
+      spatial_tendons_props: null
+      joint_drive_props: null
+      joint_drive_props_create_if_missing: false
+      ensure_drives_exist: false
+      visual_material_path: material
+      visual_material: null
+      visual_material_bindings: {}
+      physics_material_path: material
+      physics_material: null
+      usd_path: /FASTWHIRL_ROOT/assets/objects/sphere65/object_newton.usda
+      variants: null
+      make_uninstanceable: false
+    init_state:
+      pos: !!python/tuple
+      - 0.02
+      - 0.0
+      - 0.565
+      rot: !!python/tuple
+      - 0.0
+      - 0.0
+      - 0.0
+      - 1.0
+      lin_vel: !!python/tuple
+      - 0.0
+      - 0.0
+      - 0.0
+      ang_vel: !!python/tuple
+      - 0.0
+      - 0.0
+      - 0.0
+    collision_group: 0
+    debug_vis: false
+    disable_shape_checks: null
+  dome_light:
+    class_type: isaaclab.assets.asset:Asset
+    cloning_contexts: null
+    prim_path: /World/domeLight
+    spawn:
+      func: isaaclab.sim.spawners.lights.lights:spawn_light
+      visible: true
+      semantic_tags: null
+      copy_from_source: true
+      spawn_path: /World/domeLight
+      prim_type: DomeLight
+      color: !!python/tuple
+      - 0.32
+      - 0.32
+      - 0.32
+      enable_color_temperature: false
+      color_temperature: 6500.0
+      normalize: false
+      exposure: 0.0
+      intensity: 3000.0
+      texture_file: null
+      texture_format: automatic
+      visible_in_primary_ray: true
+    init_state:
+      pos: !!python/tuple
+      - 0.0
+      - 0.0
+      - 0.0
+      rot: !!python/tuple
+      - 0.0
+      - 0.0
+      - 0.0
+      - 1.0
+    collision_group: 0
+    debug_vis: false
+    disable_shape_checks: null
+recorders:
+  dataset_file_handler_class_type: isaaclab.utils.datasets.hdf5_dataset_file_handler:HDF5DatasetFileHandler
+  dataset_export_dir_path: /tmp/isaaclab/logs
+  dataset_filename: dataset
+  dataset_export_mode: 1
+  export_in_record_pre_reset: true
+  export_in_close: false
+  dataset_compression: true
+observations:
+  policy:
+    concatenate_terms: true
+    concatenate_dim: -1
+    enable_corruption: true
+    history_length: null
+    flatten_history_dim: true
+    history_order: term
+    joint_pos:
+      func: isaaclab.envs.mdp.observations:joint_pos_limit_normalized
+      params:
+        asset_cfg:
+          name: robot
+          joint_names:
+          - right_thumb_CMP_joint
+          - right_thumb_CMR_joint
+          - right_thumb_MCP_joint
+          - right_thumb_PIP_joint
+          - right_thumb_DIP_joint
+          - right_index_MPR_joint
+          - right_index_MCP_joint
+          - right_index_PIP_joint
+          - right_index_DIP_joint
+          - right_middle_MPR_joint
+          - right_middle_MCP_joint
+          - right_middle_PIP_joint
+          - right_middle_DIP_joint
+          - right_ring_MPR_joint
+          - right_ring_MCP_joint
+          - right_ring_PIP_joint
+          - right_ring_DIP_joint
+          - right_little_MPR_joint
+          - right_little_MCP_joint
+          - right_little_PIP_joint
+          - right_little_DIP_joint
+          joint_ids: !!python/object/apply:builtins.slice
+          - null
+          - null
+          - null
+          fixed_tendon_names: null
+          fixed_tendon_ids: !!python/object/apply:builtins.slice
+          - null
+          - null
+          - null
+          body_names: null
+          body_ids: !!python/object/apply:builtins.slice
+          - null
+          - null
+          - null
+          object_collection_names: null
+          object_collection_ids: !!python/object/apply:builtins.slice
+          - null
+          - null
+          - null
+          preserve_order: true
+      modifiers: null
+      noise:
+        func: isaaclab.utils.noise.noise_model:gaussian_noise
+        operation: add
+        mean: 0.0
+        std: 0.005
+      clip: null
+      scale: null
+      delay_min_lag: 0
+      delay_max_lag: 0
+      delay_hold_prob: 1.0
+      history_length: 0
+      flatten_history_dim: true
+    goal_pose:
+      func: isaaclab.envs.mdp.observations:generated_commands
+      params:
+        command_name: object_pose
+      modifiers: null
+      noise: null
+      clip: null
+      scale: null
+      delay_min_lag: 0
+      delay_max_lag: 0
+      delay_hold_prob: 1.0
+      history_length: 0
+      flatten_history_dim: true
+    last_action:
+      func: isaaclab.envs.mdp.observations:last_action
+      params: {}
+      modifiers: null
+      noise: null
+      clip: null
+      scale: null
+      delay_min_lag: 0
+      delay_max_lag: 0
+      delay_hold_prob: 1.0
+      history_length: 0
+      flatten_history_dim: true
+  privileged:
+    concatenate_terms: true
+    concatenate_dim: -1
+    enable_corruption: false
+    history_length: null
+    flatten_history_dim: true
+    history_order: term
+    joint_vel:
+      func: isaaclab.envs.mdp.observations:joint_vel_rel
+      params:
+        asset_cfg:
+          name: robot
+          joint_names:
+          - right_thumb_CMP_joint
+          - right_thumb_CMR_joint
+          - right_thumb_MCP_joint
+          - right_thumb_PIP_joint
+          - right_thumb_DIP_joint
+          - right_index_MPR_joint
+          - right_index_MCP_joint
+          - right_index_PIP_joint
+          - right_index_DIP_joint
+          - right_middle_MPR_joint
+          - right_middle_MCP_joint
+          - right_middle_PIP_joint
+          - right_middle_DIP_joint
+          - right_ring_MPR_joint
+          - right_ring_MCP_joint
+          - right_ring_PIP_joint
+          - right_ring_DIP_joint
+          - right_little_MPR_joint
+          - right_little_MCP_joint
+          - right_little_PIP_joint
+          - right_little_DIP_joint
+          joint_ids: !!python/object/apply:builtins.slice
+          - null
+          - null
+          - null
+          fixed_tendon_names: null
+          fixed_tendon_ids: !!python/object/apply:builtins.slice
+          - null
+          - null
+          - null
+          body_names: null
+          body_ids: !!python/object/apply:builtins.slice
+          - null
+          - null
+          - null
+          object_collection_names: null
+          object_collection_ids: !!python/object/apply:builtins.slice
+          - null
+          - null
+          - null
+          preserve_order: true
+      modifiers: null
+      noise:
+        func: isaaclab.utils.noise.noise_model:gaussian_noise
+        operation: add
+        mean: 0.0
+        std: 0.01
+      clip: null
+      scale: 0.2
+      delay_min_lag: 0
+      delay_max_lag: 0
+      delay_hold_prob: 1.0
+      history_length: 0
+      flatten_history_dim: true
+    object_pos:
+      func: isaaclab.envs.mdp.observations:root_pos_w
+      params:
+        asset_cfg:
+          name: object
+          joint_names: null
+          joint_ids: !!python/object/apply:builtins.slice
+          - null
+          - null
+          - null
+          fixed_tendon_names: null
+          fixed_tendon_ids: !!python/object/apply:builtins.slice
+          - null
+          - null
+          - null
+          body_names: null
+          body_ids: !!python/object/apply:builtins.slice
+          - null
+          - null
+          - null
+          object_collection_names: null
+          object_collection_ids: !!python/object/apply:builtins.slice
+          - null
+          - null
+          - null
+          preserve_order: false
+      modifiers: null
+      noise:
+        func: isaaclab.utils.noise.noise_model:gaussian_noise
+        operation: add
+        mean: 0.0
+        std: 0.002
+      clip: null
+      scale: null
+      delay_min_lag: 0
+      delay_max_lag: 0
+      delay_hold_prob: 1.0
+      history_length: 0
+      flatten_history_dim: true
+    object_quat:
+      func: isaaclab.envs.mdp.observations:root_quat_w
+      params:
+        asset_cfg:
+          name: object
+          joint_names: null
+          joint_ids: !!python/object/apply:builtins.slice
+          - null
+          - null
+          - null
+          fixed_tendon_names: null
+          fixed_tendon_ids: !!python/object/apply:builtins.slice
+          - null
+          - null
+          - null
+          body_names: null
+          body_ids: !!python/object/apply:builtins.slice
+          - null
+          - null
+          - null
+          object_collection_names: null
+          object_collection_ids: !!python/object/apply:builtins.slice
+          - null
+          - null
+          - null
+          preserve_order: false
+        make_quat_unique: false
+      modifiers: null
+      noise: null
+      clip: null
+      scale: null
+      delay_min_lag: 0
+      delay_max_lag: 0
+      delay_hold_prob: 1.0
+      history_length: 0
+      flatten_history_dim: true
+    object_lin_vel:
+      func: isaaclab.envs.mdp.observations:root_lin_vel_w
+      params:
+        asset_cfg:
+          name: object
+          joint_names: null
+          joint_ids: !!python/object/apply:builtins.slice
+          - null
+          - null
+          - null
+          fixed_tendon_names: null
+          fixed_tendon_ids: !!python/object/apply:builtins.slice
+          - null
+          - null
+          - null
+          body_names: null
+          body_ids: !!python/object/apply:builtins.slice
+          - null
+          - null
+          - null
+          object_collection_names: null
+          object_collection_ids: !!python/object/apply:builtins.slice
+          - null
+          - null
+          - null
+          preserve_order: false
+      modifiers: null
+      noise:
+        func: isaaclab.utils.noise.noise_model:gaussian_noise
+        operation: add
+        mean: 0.0
+        std: 0.002
+      clip: null
+      scale: null
+      delay_min_lag: 0
+      delay_max_lag: 0
+      delay_hold_prob: 1.0
+      history_length: 0
+      flatten_history_dim: true
+    object_ang_vel:
+      func: isaaclab.envs.mdp.observations:root_ang_vel_w
+      params:
+        asset_cfg:
+          name: object
+          joint_names: null
+          joint_ids: !!python/object/apply:builtins.slice
+          - null
+          - null
+          - null
+          fixed_tendon_names: null
+          fixed_tendon_ids: !!python/object/apply:builtins.slice
+          - null
+          - null
+          - null
+          body_names: null
+          body_ids: !!python/object/apply:builtins.slice
+          - null
+          - null
+          - null
+          object_collection_names: null
+          object_collection_ids: !!python/object/apply:builtins.slice
+          - null
+          - null
+          - null
+          preserve_order: false
+      modifiers: null
+      noise:
+        func: isaaclab.utils.noise.noise_model:gaussian_noise
+        operation: add
+        mean: 0.0
+        std: 0.002
+      clip: null
+      scale: 0.2
+      delay_min_lag: 0
+      delay_max_lag: 0
+      delay_hold_prob: 1.0
+      history_length: 0
+      flatten_history_dim: true
+    goal_quat_diff:
+      func: isaaclab_tasks.core.reorient.mdp.observations:goal_quat_diff
+      params:
+        asset_cfg:
+          name: object
+          joint_names: null
+          joint_ids: !!python/object/apply:builtins.slice
+          - null
+          - null
+          - null
+          fixed_tendon_names: null
+          fixed_tendon_ids: !!python/object/apply:builtins.slice
+          - null
+          - null
+          - null
+          body_names: null
+          body_ids: !!python/object/apply:builtins.slice
+          - null
+          - null
+          - null
+          object_collection_names: null
+          object_collection_ids: !!python/object/apply:builtins.slice
+          - null
+          - null
+          - null
+          preserve_order: false
+        command_name: object_pose
+        make_quat_unique: false
+      modifiers: null
+      noise: null
+      clip: null
+      scale: null
+      delay_min_lag: 0
+      delay_max_lag: 0
+      delay_hold_prob: 1.0
+      history_length: 0
+      flatten_history_dim: true
+actions:
+  joint_pos:
+    class_type: fastwhirl.envs.actions:HomeOffsetEMAAction
+    asset_name: robot
+    debug_vis: false
+    clip: null
+    joint_names:
+    - right_thumb_CMP_joint
+    - right_thumb_CMR_joint
+    - right_thumb_MCP_joint
+    - right_thumb_PIP_joint
+    - right_thumb_DIP_joint
+    - right_index_MPR_joint
+    - right_index_MCP_joint
+    - right_index_PIP_joint
+    - right_index_DIP_joint
+    - right_middle_MPR_joint
+    - right_middle_MCP_joint
+    - right_middle_PIP_joint
+    - right_middle_DIP_joint
+    - right_ring_MPR_joint
+    - right_ring_MCP_joint
+    - right_ring_PIP_joint
+    - right_ring_DIP_joint
+    - right_little_MPR_joint
+    - right_little_MCP_joint
+    - right_little_PIP_joint
+    - right_little_DIP_joint
+    scale: 1.0
+    rescale_to_limits: false
+    preserve_order: true
+    alpha: 0.5
+    offset_scale: 0.5
+    warmup_time_s: 0.4
+events:
+  robot_physics_material:
+    func: isaaclab.envs.mdp.events:randomize_rigid_body_material
+    params:
+      asset_cfg:
+        name: robot
+        joint_names: null
+        joint_ids: !!python/object/apply:builtins.slice
+        - null
+        - null
+        - null
+        fixed_tendon_names: null
+        fixed_tendon_ids: !!python/object/apply:builtins.slice
+        - null
+        - null
+        - null
+        body_names: .*
+        body_ids: !!python/object/apply:builtins.slice
+        - null
+        - null
+        - null
+        object_collection_names: null
+        object_collection_ids: !!python/object/apply:builtins.slice
+        - null
+        - null
+        - null
+        preserve_order: false
+      static_friction_range: !!python/tuple
+      - 0.7
+      - 1.5
+      dynamic_friction_range: !!python/tuple
+      - 0.7
+      - 1.5
+      restitution_range: !!python/tuple
+      - 0.0
+      - 0.0
+      num_buckets: 250
+    mode: startup
+    interval_range_s: null
+    is_global_time: false
+    resample_interval_on_reset: true
+    min_step_count_between_reset: 0
+  robot_scale_mass:
+    func: isaaclab.envs.mdp.events:randomize_rigid_body_mass
+    params:
+      asset_cfg:
+        name: robot
+        joint_names: null
+        joint_ids: !!python/object/apply:builtins.slice
+        - null
+        - null
+        - null
+        fixed_tendon_names: null
+        fixed_tendon_ids: !!python/object/apply:builtins.slice
+        - null
+        - null
+        - null
+        body_names: .*
+        body_ids: !!python/object/apply:builtins.slice
+        - null
+        - null
+        - null
+        object_collection_names: null
+        object_collection_ids: !!python/object/apply:builtins.slice
+        - null
+        - null
+        - null
+        preserve_order: false
+      mass_distribution_params: !!python/tuple
+      - 0.95
+      - 1.05
+      operation: scale
+    mode: startup
+    interval_range_s: null
+    is_global_time: false
+    resample_interval_on_reset: true
+    min_step_count_between_reset: 0
+  robot_joint_stiffness_and_damping:
+    func: isaaclab.envs.mdp.events:randomize_actuator_gains
+    params:
+      asset_cfg:
+        name: robot
+        joint_names: .*
+        joint_ids: !!python/object/apply:builtins.slice
+        - null
+        - null
+        - null
+        fixed_tendon_names: null
+        fixed_tendon_ids: !!python/object/apply:builtins.slice
+        - null
+        - null
+        - null
+        body_names: null
+        body_ids: !!python/object/apply:builtins.slice
+        - null
+        - null
+        - null
+        object_collection_names: null
+        object_collection_ids: !!python/object/apply:builtins.slice
+        - null
+        - null
+        - null
+        preserve_order: false
+      stiffness_distribution_params: !!python/tuple
+      - 0.6
+      - 1.5
+      damping_distribution_params: !!python/tuple
+      - 0.75
+      - 1.5
+      operation: scale
+      distribution: log_uniform
+    mode: startup
+    interval_range_s: null
+    is_global_time: false
+    resample_interval_on_reset: true
+    min_step_count_between_reset: 0
+  object_physics_material:
+    func: isaaclab.envs.mdp.events:randomize_rigid_body_material
+    params:
+      asset_cfg:
+        name: object
+        joint_names: null
+        joint_ids: !!python/object/apply:builtins.slice
+        - null
+        - null
+        - null
+        fixed_tendon_names: null
+        fixed_tendon_ids: !!python/object/apply:builtins.slice
+        - null
+        - null
+        - null
+        body_names: .*
+        body_ids: !!python/object/apply:builtins.slice
+        - null
+        - null
+        - null
+        object_collection_names: null
+        object_collection_ids: !!python/object/apply:builtins.slice
+        - null
+        - null
+        - null
+        preserve_order: false
+      static_friction_range: !!python/tuple
+      - 0.7
+      - 1.5
+      dynamic_friction_range: !!python/tuple
+      - 0.7
+      - 1.5
+      restitution_range: !!python/tuple
+      - 0.0
+      - 0.0
+      num_buckets: 250
+    mode: startup
+    interval_range_s: null
+    is_global_time: false
+    resample_interval_on_reset: true
+    min_step_count_between_reset: 0
+  object_scale_mass:
+    func: isaaclab.envs.mdp.events:randomize_rigid_body_mass
+    params:
+      asset_cfg:
+        name: object
+        joint_names: null
+        joint_ids: !!python/object/apply:builtins.slice
+        - null
+        - null
+        - null
+        fixed_tendon_names: null
+        fixed_tendon_ids: !!python/object/apply:builtins.slice
+        - null
+        - null
+        - null
+        body_names: null
+        body_ids: !!python/object/apply:builtins.slice
+        - null
+        - null
+        - null
+        object_collection_names: null
+        object_collection_ids: !!python/object/apply:builtins.slice
+        - null
+        - null
+        - null
+        preserve_order: false
+      mass_distribution_params: !!python/tuple
+      - 0.8
+      - 1.2
+      operation: scale
+    mode: startup
+    interval_range_s: null
+    is_global_time: false
+    resample_interval_on_reset: true
+    min_step_count_between_reset: 0
+  reset_object:
+    func: isaaclab.envs.mdp.events:reset_root_state_uniform
+    params:
+      pose_range:
+        x:
+        - -0.02
+        - 0.02
+        y:
+        - -0.02
+        - 0.02
+        z:
+        - -0.01
+        - 0.01
+        yaw:
+        - -3.14
+        - 3.14
+        pitch:
+        - -3.14
+        - 3.14
+        roll:
+        - -3.14
+        - 3.14
+      velocity_range: {}
+      asset_cfg:
+        name: object
+        joint_names: null
+        joint_ids: !!python/object/apply:builtins.slice
+        - null
+        - null
+        - null
+        fixed_tendon_names: null
+        fixed_tendon_ids: !!python/object/apply:builtins.slice
+        - null
+        - null
+        - null
+        body_names: .*
+        body_ids: !!python/object/apply:builtins.slice
+        - null
+        - null
+        - null
+        object_collection_names: null
+        object_collection_ids: !!python/object/apply:builtins.slice
+        - null
+        - null
+        - null
+        preserve_order: false
+    mode: reset
+    interval_range_s: null
+    is_global_time: false
+    resample_interval_on_reset: true
+    min_step_count_between_reset: 0
+  reset_robot_joints:
+    func: isaaclab.envs.mdp.events:reset_joints_by_offset
+    params:
+      asset_cfg:
+        name: robot
+        joint_names:
+        - right_thumb_CMP_joint
+        - right_thumb_CMR_joint
+        - right_thumb_MCP_joint
+        - right_thumb_PIP_joint
+        - right_thumb_DIP_joint
+        - right_index_MPR_joint
+        - right_index_MCP_joint
+        - right_index_PIP_joint
+        - right_index_DIP_joint
+        - right_middle_MPR_joint
+        - right_middle_MCP_joint
+        - right_middle_PIP_joint
+        - right_middle_DIP_joint
+        - right_ring_MPR_joint
+        - right_ring_MCP_joint
+        - right_ring_PIP_joint
+        - right_ring_DIP_joint
+        - right_little_MPR_joint
+        - right_little_MCP_joint
+        - right_little_PIP_joint
+        - right_little_DIP_joint
+        joint_ids: !!python/object/apply:builtins.slice
+        - null
+        - null
+        - null
+        fixed_tendon_names: null
+        fixed_tendon_ids: !!python/object/apply:builtins.slice
+        - null
+        - null
+        - null
+        body_names: null
+        body_ids: !!python/object/apply:builtins.slice
+        - null
+        - null
+        - null
+        object_collection_names: null
+        object_collection_ids: !!python/object/apply:builtins.slice
+        - null
+        - null
+        - null
+        preserve_order: true
+      position_range: !!python/tuple
+      - -0.03
+      - 0.03
+      velocity_range: !!python/tuple
+      - 0.0
+      - 0.0
+    mode: reset
+    interval_range_s: null
+    is_global_time: false
+    resample_interval_on_reset: true
+    min_step_count_between_reset: 0
+rerender_on_reset: false
+num_rerenders_on_reset: 1
+wait_for_textures: true
+xr: null
+teleop_devices:
+  devices: {}
+isaac_teleop: null
+export_io_descriptors: false
+log_dir: /FASTWHIRL_ROOT/runs/multi_object
+video_recorders: []
+viewer:
+  eye: !!python/tuple
+  - 7.5
+  - 7.5
+  - 7.5
+  lookat: !!python/tuple
+  - 0.0
+  - 0.0
+  - 0.0
+  cam_prim_path: /OmniverseKit_Persp
+  resolution: !!python/tuple
+  - 1280
+  - 720
+  origin_type: world
+  env_index: 0
+  asset_name: null
+  body_name: null
+is_finite_horizon: false
+compute_final_obs: false
+episode_length_s: 20.0
+rewards:
+  track_orientation_inv_l2:
+    func: isaaclab_tasks.core.reorient.mdp.rewards:track_orientation_inv_l2
+    params:
+      object_cfg:
+        name: object
+        joint_names: null
+        joint_ids: !!python/object/apply:builtins.slice
+        - null
+        - null
+        - null
+        fixed_tendon_names: null
+        fixed_tendon_ids: !!python/object/apply:builtins.slice
+        - null
+        - null
+        - null
+        body_names: null
+        body_ids: !!python/object/apply:builtins.slice
+        - null
+        - null
+        - null
+        object_collection_names: null
+        object_collection_ids: !!python/object/apply:builtins.slice
+        - null
+        - null
+        - null
+        preserve_order: false
+      rot_eps: 0.1
+      command_name: object_pose
+    weight: 1.0
+  success_bonus:
+    func: fastwhirl.envs.commands:hold_success_bonus
+    params:
+      command_name: object_pose
+    weight: 166.66666666666666
+  joint_vel_l2:
+    func: isaaclab.envs.mdp.rewards:joint_vel_l2
+    params: {}
+    weight: -6.25e-05
+  action_l2:
+    func: isaaclab.envs.mdp.rewards:action_l2
+    params: {}
+    weight: -0.00025
+  action_rate_l2:
+    func: isaaclab.envs.mdp.rewards:action_rate_l2
+    params: {}
+    weight: -0.011111111111111112
+  action_second_diff_l2:
+    func: fastwhirl.envs.rewards:ActionSecondDifference
+    params: {}
+    weight: -0.011111111111111112
+  hand_pose:
+    func: fastwhirl.envs.rewards:hand_pose_penalty
+    params: {}
+    weight: -0.2
+terminations:
+  time_out:
+    func: isaaclab.envs.mdp.terminations:time_out
+    params: {}
+    time_out: true
+  max_consecutive_success:
+    func: fastwhirl.envs.terminations:max_consecutive_success
+    params:
+      num_success: 50
+      command_name: object_pose
+    time_out: false
+  object_out_of_reach:
+    func: fastwhirl.envs.terminations:object_away_from_robot
+    params:
+      threshold: 0.3
+    time_out: false
+curriculum: null
+commands:
+  object_pose:
+    class_type: fastwhirl.envs.commands:HoldReorientCommand
+    resampling_time_range: !!python/tuple
+    - 1000000.0
+    - 1000000.0
+    debug_vis: false
+    cmd_kind: null
+    element_names: null
+    asset_name: object
+    init_pos_offset: !!python/tuple
+    - 0.0
+    - 0.0
+    - -0.04
+    make_quat_unique: false
+    fixed_marker_pos: null
+    orientation_success_threshold: 0.15
+    update_goal_on_success: true
+    marker_pos_offset: !!python/tuple
+    - 0.06
+    - -0.2
+    - 0.08
+    goal_pose_visualizer_cfg:
+      prim_path: /Visuals/Command/goal_marker
+      markers:
+        goal:
+          func: isaaclab.sim.spawners.from_files.from_files:spawn_from_usd
+          visible: true
+          semantic_tags: null
+          copy_from_source: true
+          spawn_path: null
+          mass_props: null
+          deformable_props: null
+          volume_deformable_props: null
+          surface_deformable_props: null
+          mass_props_create_if_missing: false
+          rigid_props: null
+          collision_props: null
+          activate_contact_sensors: false
+          scale: !!python/tuple
+          - 1.0
+          - 1.0
+          - 1.0
+          articulation_props: null
+          articulation_props_create_if_missing: false
+          fix_root_link: null
+          fixed_tendons_props: null
+          spatial_tendons_props: null
+          joint_drive_props: null
+          joint_drive_props_create_if_missing: false
+          ensure_drives_exist: false
+          visual_material_path: material
+          visual_material: null
+          visual_material_bindings: {}
+          physics_material_path: material
+          physics_material: null
+          usd_path: /FASTWHIRL_ROOT/assets/objects/sphere65/object_newton.usda
+          variants: null
+          make_uninstanceable: false
+      class_type: isaaclab.markers.visualization_markers:VisualizationMarkers
+    hold_speed_threshold: 0.5
+    hold_duration: 0.15

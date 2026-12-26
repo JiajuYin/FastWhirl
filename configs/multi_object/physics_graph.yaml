@@ -1,0 +1,2 @@
+# Official NewtonCfg CUDA Graph execution fragment.
+use_cuda_graph: true

@@ -1,0 +1,68 @@
+{
+  "id": "rounded_die",
+  "source_sha256": "ba4012e12c1a3ebc48fa89c43ecf5383e921f17a1b524bba58b0123bfcac2634",
+  "selected_nodes": [
+    "Sphere__0"
+  ],
+  "notes": [
+    "The original geometry and face numbering are preserved.",
+    "Matte yellow and black materials approximate the printed die. Print seams are omitted."
+  ],
+  "dimensions_m": [
+    0.06999995758395161,
+    0.06999999999999999,
+    0.06999996211110898
+  ],
+  "mass_kg": 0.06,
+  "scale_after_axis_correction": 0.031846912186106816,
+  "center_before_recentering_m": [
+    -0.27041581363837414,
+    0.14345582448824065,
+    0.0794606051817389
+  ],
+  "inertia_kg_m2": [
+    [
+      4.5331146049743964e-05,
+      5.405583239019677e-10,
+      1.4423418865600103e-09
+    ],
+    [
+      5.405583239019677e-10,
+      4.5339255422624336e-05,
+      -2.0597928502826493e-09
+    ],
+    [
+      1.4423418865600103e-09,
+      -2.0597928502826493e-09,
+      4.5344625188628364e-05
+    ]
+  ],
+  "collision_method": "outer convex hull: 102 supporting planes, <=200 vertices",
+  "collision_vertices": 200,
+  "collision_faces": 396,
+  "visual_faces": 11206,
+  "units": "m",
+  "up_axis": "Z",
+  "materials": {
+    "yellow_body": {
+      "base_color_srgb_hex": "#CAB000",
+      "roughness": 0.72,
+      "metallic": 0
+    },
+    "black_pips": {
+      "base_color_srgb_hex": "#141414",
+      "roughness": 0.78,
+      "metallic": 0
+    }
+  },
+  "variant": "yellow_black_print_v3",
+  "face_values_by_normal": {
+    "-X": 1,
+    "+X": 6,
+    "-Y": 4,
+    "+Y": 3,
+    "-Z": 2,
+    "+Z": 5
+  },
+  "family": "rounded_cube"
+}
