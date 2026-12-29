@@ -159,11 +159,17 @@ def resolve_env_object_ids(env, usd_paths: list[str]) -> torch.Tensor:
 class EnvAdapter:
     """Bridge Isaac Lab Newton environments with FastWhirl's 173-D state and 10x124 observation history."""
 
-    def __init__(self, env, noise_cfg: PerceptionNoiseCfg, history_length: int = 10, multi_object_info: dict | None = None):
+    def __init__(
+        self, env, noise_cfg: PerceptionNoiseCfg, history_length: int = 10,
+        multi_object_info: dict | None = None, *, action_offset_scale: float | None = None,
+    ):
         self.env = env
         self.noise_cfg = noise_cfg
         command_cfg = env.command_manager.get_term("object_pose").cfg
         self.hold_cfg = FastWhirlConfig()
+        # Evaluation may supply the checkpoint's scale. Still check it against the live action term.
+        if action_offset_scale is not None:
+            self.hold_cfg.action_offset_scale = action_offset_scale
         cmd_tuple = (
             round(float(command_cfg.orientation_success_threshold), 6),
             round(float(command_cfg.hold_speed_threshold), 6),

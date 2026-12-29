@@ -1,13 +1,20 @@
 # FastWhirl
 
-**FastWhirl: Learning In-Hand Manipulation with Differentiable Contact-Aware Twin World Models**
+**FastWhirl: Accelerating and Stabilizing Policy Learning for In-Hand Manipulation**
+
+[Project page](https://fastwhirl.github.io/) | [Paper](https://arxiv.org/pdf/2612.39492)
 
 [![Isaac Lab](https://img.shields.io/badge/Isaac%20Lab-v3.0.0-76B900)](https://github.com/isaac-sim/IsaacLab)
 [![Newton](https://img.shields.io/badge/Physics-Newton%201.6.1%20MJWarp-0071C5)](https://github.com/newton-physics/newton)
 [![RevoSysID](https://img.shields.io/badge/SysID-RevoSysID-181717?logo=github)](https://github.com/BrainCoTech/RevoSysID)
 [![License](https://img.shields.io/badge/License-BSD--3--Clause-blue.svg)](LICENSE)
 
-Official training codebase for **FastWhirl**, a single-GPU differentiable world-model framework for dexterous in-hand object reorientation on the BrainCo Revo3 hand in Isaac Lab v3.0.0 + Newton 1.6.1 MJWarp.
+Official training and evaluation code for **FastWhirl**, a single-GPU differentiable world-model framework for dexterous in-hand object reorientation on the BrainCo Revo3 hand in Isaac Lab v3.0.0 + Newton 1.6.1 MJWarp.
+
+## News
+
+- **2026-12-29** — We released the [pretrained policy](evaluate/pretrained/fastwhirl.pt) and [evaluation code](evaluate/README.md) for 15 test objects.
+- **2026-12-26** — We released the [FastWhirl training code](scripts/train.py) with [RevoSysID](https://github.com/BrainCoTech/RevoSysID) for system identification.
 
 ## Highlights
 
@@ -51,9 +58,20 @@ bash scripts/run_fastwhirl.sh scripts/preprocessing/prepare_revo3_newton.py
 
 ## Quick Start
 
-All environment configs automatically resolve asset paths at runtime and use the verified RTX 5090 defaults (`bf16`, CUDA Graphs, `torch.compile`).
+### Evaluate the pretrained policy
 
-### 1. Train a policy
+After installation, run the 15-object benchmark without training a policy.
+
+```bash
+bash scripts/run_fastwhirl.sh evaluate/evaluate.py
+```
+
+The command writes aggregate and per-object results to `runs/evaluate/results.json`.
+See the [evaluation guide](evaluate/README.md) for the checkpoint, metrics and reference results.
+
+### Train a policy
+
+Both training presets resolve asset paths at runtime and use the RTX 5090 defaults (`bf16`, CUDA Graphs, `torch.compile`).
 
 **Multiple objects**
 
@@ -88,7 +106,7 @@ CUDA_VISIBLE_DEVICES=0 bash scripts/run_fastwhirl.sh scripts/train.py \
 
 Both runs save an exponential moving average (EMA) of the actor for export.
 
-### 2. Export Deployable Policy (FP32 TorchScript)
+### Export a policy (FP32 TorchScript)
 
 ```bash
 run=runs/fastwhirl_s42  # Use runs/sphere_s42 for the sphere policy.
@@ -110,7 +128,7 @@ revo3-unified demo
 
 Both training presets use the [21-joint right-hand calibration](source/fastwhirl/fastwhirl/assets/revo3_actuators.py) from the December 24, 2026 RevoSysID export. FastWhirl maps the SI gains, armature, friction, viscous friction and peak torque by joint name. At startup, it randomizes Kp and Kd around each joint’s measured values. The example calibration in `RevoSysID/pretrained/` stays separate.
 
-Start a fresh run with these presets. Checkpoints trained with uniform gains have a different environment contract. See the [Newton validation notes](docs/newton_migration.md) for the parameter sources, checks and limitations.
+Start a fresh run with these presets. To run the pretrained policy with its original gains, follow the [evaluation guide](evaluate/README.md).
 
 ## Configurations
 
@@ -118,6 +136,7 @@ Start a fresh run with these presets. Checkpoints trained with uniform gains hav
 | :--- | :--- | :--- | :---: | :---: |
 | Multi-Object Train (10 objects) | `configs/multi_object/env.yaml` | `assets/objects/manifest.json` | `1500` | `16000` iters |
 | Single sphere | `configs/sphere/env_hold3.yaml` | — | `1536` | `5000` iters |
+| Pretrained evaluation (15 objects) | `evaluate/config.yaml` | `evaluate/manifest.json` | `750` | `1200` steps |
 
 ## Repository Structure
 
@@ -130,6 +149,7 @@ FastWhirl/
 ├── configs/
 │   ├── multi_object/                # 20 Hz Hold-v1 Newton MJWarp & CUDA Graph configs
 │   └── sphere/                      # Single-sphere 0.15 s hold config
+├── evaluate/                        # Pretrained policy, 15 test objects and evaluation script
 ├── scripts/
 │   ├── run_fastwhirl.sh             # Portable Newton v3.0.0 launcher
 │   ├── run_newton.sh                # Locked Isaac Lab v3.0.0 + Newton 1.6.1 runner
@@ -144,9 +164,13 @@ FastWhirl/
 See [MODEL_CREDITS.md](MODEL_CREDITS.md) for robot and 3D mesh attributions, and [LICENSE](LICENSE) for license terms.
 
 ```bibtex
-@article{fastwhirl2026,
-  title   = {FastWhirl: Learning In-Hand Manipulation with Differentiable Contact-Aware Twin World Models},
-  author  = {FastWhirl Authors},
-  year    = {2026}
+@misc{yin2026fastwhirl,
+  title  = {{FastWhirl}: Accelerating and Stabilizing Policy Learning for In-Hand Manipulation},
+  author = {Yin, Jiaju and Zhang, Ke and Tan, Jie and Xu, Lixin and Xu, Renjing},
+  year   = {2026},
+  eprint = {2612.39492},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.RO},
+  url    = {https://arxiv.org/pdf/2612.39492}
 }
 ```

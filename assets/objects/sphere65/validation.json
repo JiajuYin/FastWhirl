@@ -39,7 +39,7 @@
     0.0325000025331974
   ],
   "unresolved_dependencies": [],
-  "runtime_simulation": "Newton MJWarp smoke test, 2026-12-26. See docs/newton_migration.md.",
+  "runtime_simulation": "Newton MJWarp smoke test, 2026-12-26.",
   "physics_material": "/RSLSphere65/ContactMaterial",
   "mesh_materials": [
     "/RSLSphere65/Looks/face0",

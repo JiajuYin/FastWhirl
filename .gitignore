@@ -16,6 +16,7 @@ runs/
 logs/
 outputs/
 *.pt
+!/evaluate/pretrained/fastwhirl.pt
 *.pth
 *.jsonl
 

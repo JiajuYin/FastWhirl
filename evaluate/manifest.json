@@ -1,0 +1,141 @@
+{
+  "object_ids": [
+    "globe",
+    "orange",
+    "daruma",
+    "pear",
+    "walnut",
+    "dodecahedron",
+    "dice",
+    "egad_d3",
+    "milk_carton",
+    "camera",
+    "bunny",
+    "turtle",
+    "duck",
+    "pig",
+    "hedgehog"
+  ],
+  "objects": {
+    "globe": {
+      "usd_rel": "evaluate/objects/globe/object_newton.usda",
+      "init_pos": [
+        0.02,
+        -0.01,
+        0.5727
+      ]
+    },
+    "orange": {
+      "usd_rel": "evaluate/objects/orange/object_newton.usda",
+      "init_pos": [
+        0.02,
+        -0.01,
+        0.5658
+      ]
+    },
+    "daruma": {
+      "usd_rel": "evaluate/objects/daruma/object_newton.usda",
+      "init_pos": [
+        0.02,
+        -0.01,
+        0.558
+      ]
+    },
+    "pear": {
+      "usd_rel": "evaluate/objects/pear/object_newton.usda",
+      "init_pos": [
+        0.02,
+        -0.01,
+        0.56
+      ]
+    },
+    "walnut": {
+      "usd_rel": "evaluate/objects/walnut/object_newton.usda",
+      "init_pos": [
+        0.02,
+        -0.01,
+        0.5587
+      ]
+    },
+    "dodecahedron": {
+      "usd_rel": "evaluate/objects/dodecahedron/object_newton.usda",
+      "init_pos": [
+        0.02,
+        -0.01,
+        0.5673
+      ]
+    },
+    "dice": {
+      "usd_rel": "evaluate/objects/dice/object_newton.usda",
+      "init_pos": [
+        0.02,
+        -0.01,
+        0.561
+      ]
+    },
+    "egad_d3": {
+      "usd_rel": "evaluate/objects/egad_d3/object_newton.usda",
+      "init_pos": [
+        0.02,
+        -0.01,
+        0.5643
+      ]
+    },
+    "milk_carton": {
+      "usd_rel": "evaluate/objects/milk_carton/object_newton.usda",
+      "init_pos": [
+        0.02,
+        -0.01,
+        0.5821
+      ]
+    },
+    "camera": {
+      "usd_rel": "evaluate/objects/camera/object_newton.usda",
+      "init_pos": [
+        0.02,
+        -0.01,
+        0.5627
+      ]
+    },
+    "bunny": {
+      "usd_rel": "evaluate/objects/bunny/object_newton.usda",
+      "init_pos": [
+        0.02,
+        -0.01,
+        0.5695
+      ]
+    },
+    "turtle": {
+      "usd_rel": "evaluate/objects/turtle/object_newton.usda",
+      "init_pos": [
+        0.02,
+        -0.01,
+        0.569
+      ]
+    },
+    "duck": {
+      "usd_rel": "evaluate/objects/duck/object_newton.usda",
+      "init_pos": [
+        0.02,
+        -0.01,
+        0.568
+      ]
+    },
+    "pig": {
+      "usd_rel": "evaluate/objects/pig/object_newton.usda",
+      "init_pos": [
+        0.02,
+        -0.01,
+        0.5677
+      ]
+    },
+    "hedgehog": {
+      "usd_rel": "evaluate/objects/hedgehog/object_newton.usda",
+      "init_pos": [
+        0.02,
+        -0.01,
+        0.5674
+      ]
+    }
+  }
+}
